@@ -1,6 +1,11 @@
 import copy
 import importlib.util
 from pathlib import Path
+import json
+import plistlib
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
@@ -9,6 +14,57 @@ path = Path(__file__).resolve().parents[3] / 'skills/ios-testflight/scripts/veri
 spec = importlib.util.spec_from_file_location('verify_release', path)
 verify = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verify)
+
+
+class ExportOptionsTests(unittest.TestCase):
+    def setUp(self):
+        self.options = dict(method='app-store-connect', destination='export',
+                            testFlightInternalTestingOnly=True,
+                            manageAppVersionAndBuildNumber=False)
+
+    def run_check(self, data):
+        with TemporaryDirectory() as directory:
+            plist = Path(directory) / 'ExportOptions.plist'
+            plist.write_bytes(data)
+            result = subprocess.run(
+                [sys.executable, str(path), 'export-options', '--plist', str(plist)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(plist.read_bytes(), data)
+            return result
+
+    def test_accepts_internal_export_and_reports_only_checked_keys(self):
+        options = {**self.options, 'uploadSymbols': True, 'teamID': 'example-team'}
+        for fmt in (plistlib.FMT_XML, plistlib.FMT_BINARY):
+            with self.subTest(fmt=fmt):
+                result = self.run_check(plistlib.dumps(options, fmt=fmt))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout), self.options)
+
+    def test_rejects_missing_keys_upload_and_non_boolean_values(self):
+        invalid = [
+            ('method', 'development'),
+            ('destination', 'upload'),
+            ('testFlightInternalTestingOnly', False),
+            ('testFlightInternalTestingOnly', 1),
+            ('manageAppVersionAndBuildNumber', True),
+            ('manageAppVersionAndBuildNumber', 0),
+        ]
+        for key, value in [*invalid, *((key, None) for key in self.options)]:
+            with self.subTest(key=key, value=value):
+                options = {**self.options, key: value}
+                if value is None:
+                    del options[key]
+                result = self.run_check(plistlib.dumps(options))
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(key, result.stderr)
+
+    def test_rejects_malformed_or_non_dictionary_plist(self):
+        for data in (b'invalid', plistlib.dumps(['export'])):
+            with self.subTest(data=data):
+                result = self.run_check(data)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn('Verification failed', result.stderr)
 
 
 class ReleaseBoundaryTests(unittest.TestCase):

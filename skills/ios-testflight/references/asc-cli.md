@@ -40,8 +40,10 @@ asc xcode archive --project "$IOS_PROJECT" --scheme "$IOS_SCHEME" \
   --xcodebuild-flag=-authenticationKeyIssuerID --xcodebuild-flag="$ASC_ISSUER_ID" \
   --output json > "$RELEASE_DIR/archive.json" 2> "$RELEASE_DIR/archive.log"
 
-mkdir -p "$(dirname "$IPA")"
-cp "$EXPORT_OPTIONS" "$RELEASE_DIR/ExportOptions.plist"
+mkdir -p "$(dirname "$IPA")" &&
+cp "$EXPORT_OPTIONS" "$RELEASE_DIR/ExportOptions.plist" &&
+python3 "$SKILL_DIR/scripts/verify_release.py" export-options \
+  --plist "$RELEASE_DIR/ExportOptions.plist" > "$RELEASE_DIR/export-options-check.json" &&
 asc xcode export --archive-path "$ARCHIVE" --ipa-path "$IPA" \
   --export-options "$RELEASE_DIR/ExportOptions.plist" \
   --xcodebuild-flag=-allowProvisioningUpdates \
@@ -60,7 +62,7 @@ xcrun altool --validate-app "$IPA" --api-key "$ASC_KEY_ID" \
   > "$RELEASE_DIR/validate.json" 2> "$RELEASE_DIR/validate.log"
 ```
 
-不要省略 `--export-options`，ASC CLI 自动生成的默认配置不保证仅内部测试。导出文件先审查四个固定键及项目签名/符号设置。当前 ASC CLI 没有 `builds validate` 子命令；`asc validate` 是商店发布就绪检查，不能替代这里的 Apple IPA 校验。
+签名和 Swift 符号选项沿用应用仓库配置。`altool --validate-app` 负责 Apple IPA 校验，`asc validate` 检查商店发布就绪状态。
 
 ## 上传与等待
 

@@ -17,6 +17,18 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_export_options(path):
+    options = plistlib.loads(Path(path).read_bytes())
+    require(isinstance(options, dict), 'Export options must be a plist dictionary')
+    expected = dict(method='app-store-connect', destination='export',
+                    testFlightInternalTestingOnly=True, manageAppVersionAndBuildNumber=False)
+    for key, value in expected.items():
+        actual = options.get(key)
+        require(type(actual) is type(value) and actual == value,
+                f'Export option {key} must be {value!r}')
+    return expected
+
+
 def check_info(info, args):
     for key, expected in [
         ('CFBundleIdentifier', args.bundle_id),
@@ -149,6 +161,8 @@ def check_server(snapshot, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
+    export = commands.add_parser('export-options', help='Verify settings before exporting an internal IPA')
+    export.add_argument('--plist', required=True)
     ipa = commands.add_parser('ipa', help='Verify a distribution IPA locally on macOS')
     server = commands.add_parser('server', help='Verify server state with read-only ASC CLI commands')
     for command in [ipa, server]:
@@ -165,7 +179,12 @@ def main():
     server.add_argument('--evidence-dir')
     args = parser.parse_args()
     try:
-        result = verify_ipa(args) if args.command == 'ipa' else check_server(collect_server(args), args)
+        if args.command == 'export-options':
+            result = verify_export_options(args.plist)
+        elif args.command == 'ipa':
+            result = verify_ipa(args)
+        else:
+            result = check_server(collect_server(args), args)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except subprocess.CalledProcessError as error:
         print(f'Verification failed: {error.cmd[0]} exited {error.returncode}', file=sys.stderr)

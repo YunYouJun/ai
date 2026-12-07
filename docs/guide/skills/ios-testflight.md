@@ -30,7 +30,7 @@ brew install asc
 
 ## 校验与社区复用
 
-内置 `scripts/verify_release.py` 校验已导出的 IPA，或通过 ASC CLI 只读查询精确构建、内部组及发布状态。服务器验收要求 `VALID / INTERNAL_ONLY / IN_BETA_TESTING`，外部 `NOT_APPLICABLE`，内部组有成员且构建未关联外部组。
+内置 `scripts/verify_release.py` 在导出前检查实际传给 Xcode 的配置，随后校验 IPA。服务器验收通过 ASC CLI 只读查询精确构建、组成员和分发状态。
 
 当前流程按 ASC CLI 5.14.3 核对。升级后先查看本机帮助：`builds upload --dry-run` 会预留上传操作，不是只读预检；组关联预检使用 `builds add-groups --dry-run`。源码和完整命令见 [SKILL.md](https://github.com/YunYouJun/ai/blob/main/skills/ios-testflight/SKILL.md) 与 [ASC CLI 参考](https://github.com/YunYouJun/ai/blob/main/skills/ios-testflight/references/asc-cli.md)。
 

@@ -20,7 +20,7 @@ description: Prepare, validate and publish native iOS builds to TestFlight inter
 
 1. **确定源码与范围。** 只打包时做到校验；当前请求明确要求上传或更新 TestFlight 时继续内部发布，已有明确授权不重复询问。迁移技能或修改文档本身不授权新上传。基于最新远端 main 或指定提交，用独立工作树保护其他任务改动。归档前提交版本，记录实际源码与 main 的对应关系。
 2. **确定版本。** 用 ASC CLI 查询已处理及上传中的构建号，再修改项目自己的版本来源。云乐坊跟踪生成的 Xcode 工程，云生忽略生成工程；不要混入个人 Info.plist 或签名配置。
-3. **分步归档和导出。** 使用 Release 与正式标识。导出配置固定 `method=app-store-connect`、`destination=export`、`testFlightInternalTestingOnly=true`、`manageAppVersionAndBuildNumber=false`，显式传给 `asc xcode export`。保留各项目的 Swift 符号选项。不要使用直接上传导出或一键构建发布来跳过 IPA 检查。
+3. **分步归档和导出。** 使用 Release 与正式标识，按 ASC 参考中的命令验证并传入项目的导出配置。保留各项目的 Swift 符号选项，取得本地 IPA 后再校验。
 4. **核验同一个 IPA。** 用本技能的 `scripts/verify_release.py ipa` 核对唯一 App、标识、版本、构建号、仅内部标记、分发签名、描述文件、调试权限及与项目声明一致的隐私清单；用途声明还需按实际功能审查。归档的开发签名不替代 IPA 检查。Apple 包校验继续使用官方 `altool --validate-app`；无错误后才通过 ASC CLI 上传同一 SHA-256 的文件。
 5. **上传并恢复处理。** 保存上传与构建 ID、哈希和脱敏回执。不明确时先查询构建或 upload 状态，不盲目重传。等待使用精确 App、iOS 营销版本和构建号，有限时长后退避续查；`INVALID`、`FAILED` 都算失败。修复后使用未占用的新构建号。
 6. **内部发布。** `scripts/verify_release.py server --phase ready` 通过后，按精确 Build ID 对已有内部组运行 `asc builds add-groups --dry-run`。核对目标及计划，再在已授权发布范围内执行必要关联和测试说明更新；自动分发已关联时不重复关联。沿用现有成员，不自动建组或发邀请，不跨 App 使用 tester ID。不启用外测、公开链接或 Beta App Review。
