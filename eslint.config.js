@@ -32,6 +32,15 @@ export default antfu({
     '**/skills/**/*.md/**',
   ],
 }, {
+  files: ['**/scripts/**/*.{js,mjs,cjs}'],
+  ignores: ['docs/scripts/generate-brand-icons.mjs', 'scripts/release-notes.mjs'],
+  rules: {
+    'no-restricted-syntax': ['error', {
+      selector: 'Program',
+      message: 'Write new Node.js scripts in TypeScript (.ts, .mts, or .cts).',
+    }],
+  },
+}, {
   // 仓库未启用 UnoCSS 配置文件，组件包使用 scoped CSS，关闭 unocss 排序规则避免 worker 崩溃
   files: ['packages/**/*.vue'],
   rules: {

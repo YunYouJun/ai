@@ -9,6 +9,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "**/scripts/**/*",
     "docs/.vitepress/**/*.ts",
     "eslint.config.js",
     "packages/**/*.ts",
