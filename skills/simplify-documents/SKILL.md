@@ -51,12 +51,9 @@ description: Condense and rewrite documents while preserving facts, constraints,
 
 1. **保真**：对照保真清单，核对数字、单位、日期、名称、范围、因果关系、确定性、否定、条件和例外。
 2. **操作**：核对步骤顺序、前置条件、命令、字段名、警告和预期结果。
-3. **保护**：以精确子串搜索每个保护段落，核对出现次数和原文顺序，不依赖视觉相似性。
-4. **受众**：确认词汇、背景假设和细节密度适合目标读者，同时不改变实质内容。
-5. **长度**：按用户指定口径测量。只有输出比例而未指定口径时，使用非空白字符数，默认允许 ±5 个百分点。
-6. **可读性**：删除新引入的重复，并修复悬空指代、未定义缩写和模糊代词。
+3. **受众与可读性**：确认词汇、背景假设和细节密度适合目标读者，修复新增重复及含混指代。
 
-对于纯文本或 Markdown 输入，只要指定了比例或保护段落，就运行附带审计。先定位本 `SKILL.md` 所在目录，再以该目录解析脚本路径；不要假设用户当前工作目录就是 Skill 目录：
+纯文本或 Markdown 指定比例或保护段落时，运行同目录下的 `scripts/audit_simplification.py`。只有比例而未指定口径时，使用脚本默认口径。其它格式或用户指定口径使用对应的测量及逐字校验。
 
 ```bash
 python3 /path/to/simplify-documents/scripts/audit_simplification.py \
@@ -66,7 +63,7 @@ python3 /path/to/simplify-documents/scripts/audit_simplification.py \
   --protected-file protected.json
 ```
 
-保护段落文件应为 UTF-8 JSON 字符串数组。审计会报告输出比例和缩减比例、应用默认容差、核对段落的精确内容、出现次数和顺序，并在失败时返回非零退出码。不需要比例或保护检查时，可省略对应可选参数。
+原地编辑时用 `--original -` 从已核实的基线提交读入原文。保护段落文件使用 UTF-8 JSON 字符串数组。
 
 ## 交付结果
 

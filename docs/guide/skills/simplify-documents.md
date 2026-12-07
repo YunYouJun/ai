@@ -60,6 +60,14 @@ python3 skills/simplify-documents/scripts/audit_simplification.py \
 
 审计失败时命令返回非零退出码，便于接入自动化流程。
 
+原地编辑已跟踪文件时，可以从已核实的基线提交读取原文。例如改前版本等于 `HEAD` 时可运行：
+
+```bash
+git show HEAD:docs/example.md |
+  python3 skills/simplify-documents/scripts/audit_simplification.py \
+    --original - --simplified docs/example.md --target-output-ratio 0.60
+```
+
 ## 完整指令
 
 ::: details SKILL.md

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +18,8 @@ def non_whitespace_length(text: str) -> int:
 
 def read_text(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8")
+        # Preserve line endings so protected passages can be checked exactly.
+        return path.read_bytes().decode("utf-8")
     except (OSError, UnicodeError) as error:
         raise ValueError(f"cannot read UTF-8 text from {path}: {error}") from error
 
@@ -63,10 +65,15 @@ def audit(
 
     output_ratio = simplified_length / original_length
     reduction_ratio = 1 - output_ratio
-    target_ok = (
-        target_output_ratio is None
-        or abs(output_ratio - target_output_ratio) <= tolerance
-    )
+    target_ok = True
+    if target_output_ratio is not None:
+        target = Decimal(str(target_output_ratio))
+        margin = Decimal(str(tolerance))
+        target_ok = (
+            original_length * (target - margin)
+            <= simplified_length
+            <= original_length * (target + margin)
+        )
     protected_results = []
     source_sequence = []
     output_sequence = []
@@ -165,11 +172,11 @@ def build_parser() -> argparse.ArgumentParser:
             "that protected passages remain exact substrings."
         )
     )
-    parser.add_argument("--original", required=True, type=Path)
+    parser.add_argument("--original", required=True, type=Path, help="UTF-8 source path or - for stdin")
     parser.add_argument("--simplified", required=True, type=Path)
     parser.add_argument("--protected-file", type=Path)
-    parser.add_argument("--target-output-ratio", type=ratio)
-    parser.add_argument("--tolerance", type=ratio, default=0.05)
+    parser.add_argument("--target-output-ratio", type=ratio, help="Desired output ratio from 0 to 1")
+    parser.add_argument("--tolerance", type=ratio, default=0.05, help="Allowed ratio difference (default: %(default)s)")
     parser.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
@@ -178,7 +185,11 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     try:
-        original = read_text(args.original)
+        original = (
+            sys.stdin.buffer.read().decode("utf-8")
+            if args.original == Path("-")
+            else read_text(args.original)
+        )
         simplified = read_text(args.simplified)
         protected = read_protected(args.protected_file) if args.protected_file else []
         result = audit(
