@@ -1,6 +1,6 @@
 # Codex 跨模型审查
 
-`codex-review` 调用本机 OpenAI `codex` CLI（默认跟随 `~/.codex/config.toml` 配置的默认模型，并搭配 `xhigh` 推理强度），在只读沙箱中对当前 Agent 制定的**实施方案（Plan Review）**或**代码变更（Code Review）**进行跨模型交叉审查，并支持带 `--fix` 的有限轮次（最多 2 轮）自动修复闭环。
+`codex-review` 调用本机 Codex CLI，在只读沙箱中审查实施方案或 Git 变更。`--fix` 允许主智能体处理经过核实的意见。
 
 | 调用                                                                                                                           | 触发               | 来源                                                                                              |
 | ------------------------------------------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------- |
@@ -8,13 +8,13 @@
 
 ## 前置条件
 
-- 已安装并登录 `codex` CLI（`which codex`）；
-- 默认继承 `~/.codex/config.toml` 中的默认模型并设置 `model_reasoning_effort="xhigh"`，仅在显式传入 `--model <model>` 或环境变量 `CODEX_REVIEW_MODEL` 时覆盖模型。
+- 已安装并登录 `codex` CLI（`which codex`）。
+- 直接运行脚本时，用 `--help` 查看模型、推理强度和输出位置的默认值。
 
 ## 适用场景
 
 - **Plan Review（方案评审）**：在 Gemini / Claude 制定完复杂功能的技术方案后、动手写代码前，交给 `codex exec -s read-only` 对照真实代码库挑刺（检查架构假设、边界遗漏、并发与状态风险）；
-- **Code Review（代码审查）**：实施完成后，调用 `codex exec review --uncommitted`（或 `--base main`）由独立模型进行零上下文偏见的严苛 Code Review；
+- **Code Review（代码审查）**：实施完成后，按工作区、基准分支或单个提交指定审查范围；
 - **Review-Fix 闭环（`--fix`）**：主 Agent 对 Codex 的审查意见按 `MUST_FIX` / `SHOULD_FIX` / `NIT` / `SKIP` 分级仲裁，自动修复合理问题并跑通 `lint` / `typecheck` / `test`，最多循环 2 轮，避免双模型无限拉锯。
 
 ## 安装

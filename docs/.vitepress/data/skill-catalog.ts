@@ -74,7 +74,7 @@ export const SKILL_SHOWCASE: Record<string, SkillShowcase> = {
     title: 'Codex 跨模型审查',
     icon: '🧠',
     category: '代码审查',
-    summary: '调用 Codex CLI（默认 gpt-6.1-sol）对实施方案或 Git 变更做只读交叉审查，支持最多 2 轮自动修复闭环。',
+    summary: '调用 Codex CLI 对实施方案或 Git 变更做只读交叉审查，可按授权修复经过核实的意见。',
     tags: ['Codex', 'Plan & Code Review', '跨模型'],
   },
   'address-copilot-review': {
