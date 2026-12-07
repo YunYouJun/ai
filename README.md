@@ -79,6 +79,7 @@ Issue → PR 与代码审查两类打包在 `ai-coding` 插件中，插件加载
 - [Plugins](https://ai.yunyoujun.cn/guide/plugins) — Plugin 结构与推荐插件
 - [Marketplace](https://ai.yunyoujun.cn/guide/marketplace) — 发现和安装社区插件
 - [Claude Code 最佳实践](https://ai.yunyoujun.cn/claude-code/best-practices) — 工作流技巧
+- [智能体指令审计](./docs/practices/agent-instruction-audit.md) — 可复制的审计与盲法消融提示词
 - [PR 自动化实践](https://ai.yunyoujun.cn/practices/pr-automation) — Issue → PR → Review 自动化
 - [App 开发实践](./docs/practices/app-development/index.md) — 账号隔离、升级恢复、测试证据与外部参考
 - [Copilot 双语 Release Notes](https://ai.yunyoujun.cn/practices/copilot-release-notes) — 用 `GITHUB_TOKEN` 自动生成双语版本说明

@@ -80,6 +80,7 @@ export default defineConfig(withYunlefun({
       {
         text: '自动化实践',
         items: [
+          { text: '智能体指令审计', link: '/practices/agent-instruction-audit' },
           { text: 'Issue → PR → Review', link: '/practices/pr-automation' },
           {
             text: 'Issue 单仓试运行',
