@@ -1,6 +1,6 @@
-# 编码偏好与工具约定
+# 技术栈约定与默认执行准则
 
-`yunyoujun` 记录 YunYouJun 在 JavaScript / TypeScript 项目中的编码偏好和工具约定。在 YunYouJun 的项目中工作、新建项目，或希望沿用同一风格时，AI 会按上下文自动加载。
+`yunyoujun` 记录 YunYouJun 在 JavaScript / TypeScript 项目中的核心技术栈偏好、工具链约定与结果导向的默认执行准则；所在仓库的 `AGENTS.md` / `CLAUDE.md` 与 linter 配置始终优先。
 
 | 调用         | 触发               | 来源                                                                     |
 | ------------ | ------------------ | ------------------------------------------------------------------------ |
@@ -14,16 +14,13 @@ npx skills add YunYouJun/ai --skill=yunyoujun
 
 ## 涵盖内容
 
-| 主题       | 要点                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------ |
-| 通用       | 代码、注释与提交信息用英文，文档用简体中文；偏好函数式和具名导出                                       |
-| TypeScript | `interface` 优先、公共 API 显式返回类型、不用 `enum`、`import type`                                    |
-| Vue        | Vue 3 `<script setup lang="ts">`、宏 API、VueUse                                                       |
-| 命名       | 文件 `kebab-case`、组件 `PascalCase`、常量 `SCREAMING_SNAKE_CASE`                                      |
-| Git        | Conventional Commits                                                                                   |
-| 注释与文档 | 注释说明原因而不是复述代码；JSDoc / TSDoc 与 Vue 组件文档规范                                          |
-| 模块组织   | 按功能分组，`index.ts` 只做再导出                                                                      |
-| 工具链     | pnpm（workspace 与 catalogs）、`@antfu/eslint-config`、Vite、VitePress、UnoCSS、Vitest、GitHub Actions |
+| 主题         | 要点                                                                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 执行与验收   | 围绕任务目标、交付物与客观验收推进；默认持续执行、遇阻换路、独立判断与命令级验证                                                                           |
+| 语言与代码   | 代码/注释/提交信息用英文、文档与面向用户文案用简体中文；严格 TypeScript（`import type`、具名导出、避免 `enum`）、Vue 3 `<script setup lang="ts">` + VueUse |
+| Git 提交     | Conventional Commits，无关改动拆分提交                                                                                                                     |
+| 工具链       | `pnpm`（workspace 与 catalogs）、`@antfu/eslint-config`（无需 Prettier）、Vite、VitePress、UnoCSS、Vitest、GitHub Actions、`gh` CLI                        |
+| 常用命令索引 | 涵盖 `ai-coding` 插件与独立 Skills 的快捷入口                                                                                                              |
 
 这是个人约定。用于其他团队时，可以复制后按自己的规范修改。
 

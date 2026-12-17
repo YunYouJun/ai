@@ -30,20 +30,20 @@ npx skills add YunYouJun/ai --skill=simplify-documents
 
 按场景浏览、搜索和复制安装命令：[Skills 目录](https://ai.yunyoujun.cn/guide/skills)。
 
-| 场景       | Skill                                                                                   | 说明                                                       |
-| ---------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Issue → PR | [`triage-issues`](https://ai.yunyoujun.cn/guide/skills/triage-issues)                   | 只读筛选已授权仓库的 Issue，输出低风险候选或跳过原因       |
-| Issue → PR | [`fix-issue`](https://ai.yunyoujun.cn/guide/skills/fix-issue)                           | 复现、回归测试、最小修复并创建 Draft PR                    |
-| Issue → PR | [`pr-cycle`](https://ai.yunyoujun.cn/guide/skills/pr-cycle)                             | 修复 Issue → Draft PR → 处理 Review                        |
-| 代码审查   | [`review-staged`](https://ai.yunyoujun.cn/guide/skills/review-staged)                   | 提交前审查暂存区变更，按严重程度分级                       |
-| 代码审查   | [`codex-review`](https://ai.yunyoujun.cn/guide/skills/codex-review)                     | 调用 Codex CLI 对方案或代码变更做跨模型审查与修复闭环      |
-| 代码审查   | [`address-copilot-review`](https://ai.yunyoujun.cn/guide/skills/address-copilot-review) | 单轮处理 Copilot Review：抓取、分类、修复、回复            |
-| 代码审查   | [`copilot-review-loop`](https://ai.yunyoujun.cn/guide/skills/copilot-review-loop)       | 触发 Copilot Review → 处理 → 再触发，最多 2 轮             |
-| 文档写作   | [`simplify-documents`](https://ai.yunyoujun.cn/guide/skills/simplify-documents)         | 按目标比例精简文档，保留事实、约束、步骤和指定段落         |
-| 发布交付   | [`ios-testflight`](https://ai.yunyoujun.cn/guide/skills/ios-testflight)                 | 用 ASC CLI 打包、校验并发布原生 iOS TestFlight 内部测试    |
-| 会话管理   | [`wrap-up`](https://ai.yunyoujun.cn/guide/skills/wrap-up)                               | 校验、沉淀结论、只提交本任务改动，再归档会话               |
-| 会话管理   | [`git-branch-cleanup`](https://ai.yunyoujun.cn/guide/skills/git-branch-cleanup)         | 核对合入证据与工作树占用，按授权范围清理已合并分支         |
-| 编码约定   | [`yunyoujun`](https://ai.yunyoujun.cn/guide/skills/yunyoujun)                           | YunYouJun 的编码偏好和工具约定（TypeScript、Vue、pnpm 等） |
+| 场景       | Skill                                                                                   | 说明                                                    |
+| ---------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Issue → PR | [`triage-issues`](https://ai.yunyoujun.cn/guide/skills/triage-issues)                   | 只读筛选已授权仓库的 Issue，输出低风险候选或跳过原因    |
+| Issue → PR | [`fix-issue`](https://ai.yunyoujun.cn/guide/skills/fix-issue)                           | 复现、回归测试、最小修复并创建 Draft PR                 |
+| Issue → PR | [`pr-cycle`](https://ai.yunyoujun.cn/guide/skills/pr-cycle)                             | 修复 Issue → Draft PR → 处理 Review                     |
+| 代码审查   | [`review-staged`](https://ai.yunyoujun.cn/guide/skills/review-staged)                   | 提交前审查暂存区变更，按严重程度分级                    |
+| 代码审查   | [`codex-review`](https://ai.yunyoujun.cn/guide/skills/codex-review)                     | 调用 Codex CLI 对方案或代码变更做跨模型审查与修复闭环   |
+| 代码审查   | [`address-copilot-review`](https://ai.yunyoujun.cn/guide/skills/address-copilot-review) | 单轮处理 Copilot Review：抓取、分类、修复、回复         |
+| 代码审查   | [`copilot-review-loop`](https://ai.yunyoujun.cn/guide/skills/copilot-review-loop)       | 触发 Copilot Review → 处理 → 再触发，最多 2 轮          |
+| 文档写作   | [`simplify-documents`](https://ai.yunyoujun.cn/guide/skills/simplify-documents)         | 按目标比例精简文档，保留事实、约束、步骤和指定段落      |
+| 发布交付   | [`ios-testflight`](https://ai.yunyoujun.cn/guide/skills/ios-testflight)                 | 用 ASC CLI 打包、校验并发布原生 iOS TestFlight 内部测试 |
+| 会话管理   | [`wrap-up`](https://ai.yunyoujun.cn/guide/skills/wrap-up)                               | 校验、沉淀结论、只提交本任务改动，再归档会话            |
+| 会话管理   | [`git-branch-cleanup`](https://ai.yunyoujun.cn/guide/skills/git-branch-cleanup)         | 核对合入证据与工作树占用，按授权范围清理已合并分支      |
+| 编码约定   | [`yunyoujun`](https://ai.yunyoujun.cn/guide/skills/yunyoujun)                           | YunYouJun 的技术栈偏好、工具链约定与默认执行验收准则    |
 
 Issue → PR 与代码审查两类打包在 `ai-coding` 插件中，插件加载后命令带 `ai-coding:` 前缀（如 `/ai-coding:fix-issue 42`）；其余为独立 Skill。
 

@@ -123,7 +123,7 @@ export const SKILL_SHOWCASE: Record<string, SkillShowcase> = {
     title: '编码偏好与工具约定',
     icon: '🛠️',
     category: '编码约定',
-    summary: 'YunYouJun 的 TypeScript、Vue、pnpm、ESLint 与文档注释约定。',
+    summary: 'YunYouJun 的技术栈偏好、工具链约定与默认执行验收准则。',
     tags: ['TypeScript', 'Vue', 'pnpm'],
   },
 }

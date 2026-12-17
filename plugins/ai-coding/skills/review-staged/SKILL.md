@@ -13,7 +13,7 @@ Review all staged (`git diff --cached`) changes before committing. Shift-left co
 3. For each changed file, read the **full file** for context, then review the **staged hunks** specifically:
    - **Correctness**: logic errors, null access, race conditions, missing error handling
    - **Security**: hardcoded secrets, injection, unsafe eval, exposed credentials
-   - **Types & style**: missing types, `any` abuse, naming, dead code, unused imports
+   - **Types & hygiene**: missing types, `any` abuse, dead code, unused imports
    - **Tests**: changed logic without corresponding test updates
 4. Categorize each finding:
    - 🔴 **MUST_FIX** — bugs, security, data loss risks
@@ -21,7 +21,7 @@ Review all staged (`git diff --cached`) changes before committing. Shift-left co
    - 🔵 **NIT** — minor suggestions, optional improvements
    - ✅ **GOOD** — well-written code worth highlighting
 5. Focus on staged changes only — don't flag pre-existing issues unless the change makes them worse.
-6. If `$ARGUMENTS` contains `--fix`: implement fixes for MUST_FIX and SHOULD_FIX items, re-stage fixed files (`git add <files>`), run `pnpm lint --fix` / `pnpm typecheck` if available. Without `--fix`, report only.
+6. If `$ARGUMENTS` contains `--fix`: implement fixes for MUST_FIX and SHOULD_FIX items, re-stage fixed files (`git add <files>`), run `pnpm lint --fix`, `pnpm typecheck`, and relevant `pnpm test` if available, and report exact verification commands and outcomes. Without `--fix`, report only.
 7. Print summary:
 
 ```
