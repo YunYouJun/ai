@@ -27,7 +27,7 @@ export const SKILL_SOURCES: SkillSource[] = [
 ]
 
 /** 展示分类，顺序即目录筛选和侧边栏的顺序 */
-export const SKILL_CATEGORIES = ['Issue → PR', '代码审查', '文档写作', '发布交付', '会话管理', '编码约定'] as const
+export const SKILL_CATEGORIES = ['Issue → PR', '代码审查', '文档写作', '发布交付', '会话管理', '编码约定', '环境维护'] as const
 
 export type SkillCategory = typeof SKILL_CATEGORIES[number]
 
@@ -125,6 +125,13 @@ export const SKILL_SHOWCASE: Record<string, SkillShowcase> = {
     category: '编码约定',
     summary: 'YunYouJun 的技术栈偏好、工具链约定与默认执行验收准则。',
     tags: ['TypeScript', 'Vue', 'pnpm'],
+  },
+  'mac-disk-hygiene': {
+    title: 'macOS 磁盘体检与清理',
+    icon: '💽',
+    category: '环境维护',
+    summary: '定向扫描 AI Agent、Rust、SwiftPM、pnpm、Colima Docker 与 Xcode 占用，并按绑定计划安全清理。',
+    tags: ['macOS', '分级清理', 'dry-run'],
   },
 }
 

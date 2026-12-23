@@ -44,6 +44,7 @@ npx skills add YunYouJun/ai --skill=simplify-documents
 | 会话管理   | [`wrap-up`](https://ai.yunyoujun.cn/guide/skills/wrap-up)                               | 校验、沉淀结论、只提交本任务改动，再归档会话            |
 | 会话管理   | [`git-branch-cleanup`](https://ai.yunyoujun.cn/guide/skills/git-branch-cleanup)         | 核对合入证据与工作树占用，按授权范围清理已合并分支      |
 | 编码约定   | [`yunyoujun`](https://ai.yunyoujun.cn/guide/skills/yunyoujun)                           | YunYouJun 的技术栈偏好、工具链约定与默认执行验收准则    |
+| 环境维护   | [`mac-disk-hygiene`](https://ai.yunyoujun.cn/guide/skills/mac-disk-hygiene)             | 定向扫描 macOS 开发机占用，按绑定计划安全分级清理       |
 
 Issue → PR 与代码审查两类打包在 `ai-coding` 插件中，插件加载后命令带 `ai-coding:` 前缀（如 `/ai-coding:fix-issue 42`）；其余为独立 Skill。
 
@@ -55,6 +56,7 @@ Issue → PR 与代码审查两类打包在 `ai-coding` 插件中，插件加载
 ├── skills/                   # 独立 Skills
 │   ├── git-branch-cleanup/  # 已合并分支检查与清理
 │   ├── ios-testflight/       # TestFlight 内部测试发布
+│   ├── mac-disk-hygiene/     # macOS 开发机磁盘体检与安全清理
 │   ├── simplify-documents/   # 高保真文档精简
 │   ├── wrap-up/              # 任务收尾：提交并归档会话
 │   └── yunyoujun/            # 编码偏好与工具约定

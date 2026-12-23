@@ -88,6 +88,25 @@
         "coding-style"
       ],
       "category": "development"
+    },
+    {
+      "name": "mac-disk-hygiene",
+      "description": "Targeted macOS developer disk audit and safe tiered cleanup with preview-bound execution.",
+      "source": "./skills/mac-disk-hygiene",
+      "version": "0.1.0",
+      "author": {
+        "name": "YunYouJun"
+      },
+      "keywords": [
+        "macos",
+        "disk",
+        "cleanup",
+        "storage",
+        "docker",
+        "rust",
+        "pnpm"
+      ],
+      "category": "productivity"
     }
   ]
 }
